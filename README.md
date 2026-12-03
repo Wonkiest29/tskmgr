@@ -4,7 +4,7 @@ Simple Task Manager built with HTML, CSS and JavaScript, using the Supabase REST
 
 - **Student ID:** 71536
 - **Student ID 2:** 73705
-- **Live application:** https://wonkiest29.github.io/tskmgr/
+- **Live application:** https://tskmgr.vercel.app/
 - **Repository:** https://github.com/Wonkiest29/tskmgr
 - **Contributor page:** https://wonkiest29.github.io/tskmgr/contribution.html
 - **Contributor JSON:** https://wonkiest29.github.io/tskmgr/contribution.json
