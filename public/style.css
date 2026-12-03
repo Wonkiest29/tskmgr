@@ -44,6 +44,7 @@ button {
   cursor: pointer;
 }
 button:hover { background: #f0f1f3; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
 
 #task-submit { background: #2563eb; color: #fff; border-color: #2563eb; }
 #task-submit:hover { background: #1d4ed8; }
