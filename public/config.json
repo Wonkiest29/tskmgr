@@ -1,0 +1,5 @@
+{
+  "supabaseUrl": "/",
+  "supabasePublishableKey": "sb_publishable_public",
+  "tableName": "tasks"
+}

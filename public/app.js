@@ -56,16 +56,20 @@ async function createTask(title, description) {
   const rows = await api('', {
     method: 'POST',
     headers: { Prefer: 'return=representation' },
-    body: JSON.stringify({ title, description, completed: false })
+    body: JSON.stringify({
+      title,
+      description: description || null,
+      completed: false
+    })
   });
   return rows && rows[0];
 }
 
 async function saveTask(task) {
   const full = {
-    id: task.id,
+    id: Number(task.id),
     title: task.title,
-    description: task.description ?? null,
+    description: task.description || null,
     completed: !!task.completed
   };
   const rows = await api('?id=eq.' + encodeURIComponent(task.id), {
@@ -192,6 +196,7 @@ async function onListClick(event) {
   if (!item) return;
   const id = item.dataset.id;
 
+  button.disabled = true;
   try {
     if (button.classList.contains('edit-task')) {
       const task = (await getTaskById(id)) || tasks.find((t) => String(t.id) === id);
@@ -213,6 +218,8 @@ async function onListClick(event) {
     }
   } catch (err) {
     setStatus('Error: ' + err.message, true);
+  } finally {
+    button.disabled = false;
   }
 }
 
